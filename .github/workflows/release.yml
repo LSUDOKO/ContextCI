@@ -42,7 +42,7 @@ jobs:
 
       - name: Determine version and release
         id: release
-        uses: python-semantic-release/python-semantic-release@v10.6.1
+        uses: python-semantic-release/python-semantic-release@v10.6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # This exact name/email pair is what GitHub maps to the github-actions[bot]
@@ -52,7 +52,7 @@ jobs:
           git_committer_email: "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Publish release assets
-        uses: python-semantic-release/publish-action@v10.6.1
+        uses: python-semantic-release/publish-action@v10.6.2
         if: steps.release.outputs.released == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
